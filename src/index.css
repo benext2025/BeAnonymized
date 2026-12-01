@@ -2,7 +2,7 @@
 
 @plugin "tailwindcss-animate";
 
-/* Self-hosted fonts (no external requests, CSP-compliant) */
+/* Be-Next brand fonts */
 @font-face {
   font-family: 'Space Grotesk';
   font-style: normal;
@@ -46,50 +46,51 @@
   --font-mono: 'JetBrains Mono', 'Courier New', monospace;
   --font-display: 'Space Grotesk', 'Noto Sans Arabic', 'Inter', sans-serif;
 
-  --color-background: #EDF0F5;
-  --color-foreground: #111827;
+  /* Be-Next brand palette */
+  --color-background: #F7F8F4;
+  --color-foreground: #223159;
 
   --color-card: #FFFFFF;
-  --color-card-foreground: #111827;
+  --color-card-foreground: #223159;
 
   --color-popover: #FFFFFF;
-  --color-popover-foreground: #111827;
+  --color-popover-foreground: #223159;
 
-  --color-primary: #213F7A;
-  --color-primary-foreground: #FAFAFA;
+  --color-primary: #223159;
+  --color-primary-foreground: #FFFFFF;
 
-  --color-secondary: #E8E9ED;
-  --color-secondary-foreground: #111827;
+  --color-secondary: #EEF0E8;
+  --color-secondary-foreground: #223159;
 
-  --color-muted: #6B7280;
-  --color-muted-foreground: #9CA3AF;
+  --color-muted: #EEF0E8;
+  --color-muted-foreground: #6B7280;
 
-  --color-accent: #AFD136;
-  --color-accent-foreground: #111827;
+  --color-accent: #AFD135;
+  --color-accent-foreground: #223159;
 
   --color-destructive: #DC2626;
-  --color-destructive-foreground: #FAFAFA;
+  --color-destructive-foreground: #FFFFFF;
 
   --color-success: #2D6A4F;
   --color-warning: #B8860B;
-  --color-info: #213F7A;
+  --color-info: #223159;
 
-  --color-border: #E2E4E8;
-  --color-input: #E2E4E8;
-  --color-ring: #213F7A;
+  --color-border: #DDE2D5;
+  --color-input: #DDE2D5;
+  --color-ring: #223159;
 
-  --color-sidebar: #16294F;
-  --color-sidebar-hover: #1E3563;
+  --color-sidebar: #223159;
+  --color-sidebar-hover: #2C3E68;
 
   --radius-xl: 16px;
   --radius-lg: 12px;
   --radius-md: 8px;
   --radius-sm: 6px;
 
-  --shadow-xs: 0 1px 2px 0 rgb(33 63 122 / 0.04);
-  --shadow-sm: 0 1px 3px 0 rgb(33 63 122 / 0.06), 0 1px 2px -1px rgb(33 63 122 / 0.06);
-  --shadow-md: 0 4px 12px -2px rgb(33 63 122 / 0.08), 0 2px 4px -2px rgb(33 63 122 / 0.05);
-  --shadow-lg: 0 12px 24px -4px rgb(33 63 122 / 0.1), 0 4px 8px -4px rgb(33 63 122 / 0.06);
+  --shadow-xs: 0 1px 2px 0 rgb(34 49 89 / 0.04);
+  --shadow-sm: 0 1px 3px 0 rgb(34 49 89 / 0.06), 0 1px 2px -1px rgb(34 49 89 / 0.06);
+  --shadow-md: 0 4px 12px -2px rgb(34 49 89 / 0.08), 0 2px 4px -2px rgb(34 49 89 / 0.05);
+  --shadow-lg: 0 12px 24px -4px rgb(34 49 89 / 0.10), 0 4px 8px -4px rgb(34 49 89 / 0.06);
 
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
@@ -155,7 +156,7 @@
   100% { background-position: calc(200px + 100%) 0; }
 }
 .skeleton-line {
-  background: linear-gradient(90deg, #E8E9ED 25%, #F0F1F3 50%, #E8E9ED 75%);
+  background: linear-gradient(90deg, #EEF0E8 25%, #F7F8F4 50%, #EEF0E8 75%);
   background-size: 200px 100%;
   animation: skeleton-shimmer 1.5s infinite;
 }
