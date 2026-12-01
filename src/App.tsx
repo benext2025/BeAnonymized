@@ -7,7 +7,7 @@ import { useToast } from './ui/components/Toast.tsx';
 import { AppHeader } from './ui/components/AppHeader.tsx';
 import type { AppTab } from './ui/components/NavTabs.tsx';
 import { MobileTabBar } from './ui/components/MobileTabBar.tsx';
-import { OwlGuide } from './ui/components/mascot/OwlGuide.tsx';
+import { ModelSettings } from './ui/components/ModelSettings.tsx';
 
 export default function App() {
   const { t } = useTranslation();
@@ -87,10 +87,10 @@ export default function App() {
     });
   }, [inputText, anonymizedText, entities, entries, clear, handleInputChange, showToast, t]);
 
-  const pageClass = 'flex-1 min-h-0 flex flex-col max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 sm:pt-8 pb-28 sm:pb-5';
+  const pageClass = 'flex flex-col max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 sm:pt-8 pb-28 sm:pb-8';
 
   return (
-    <div className="app-backdrop relative h-[100dvh] flex flex-col overflow-hidden text-foreground">
+    <div className="app-backdrop relative min-h-[100dvh] flex flex-col text-foreground">
       <AppHeader
         activeTab={activeTab}
         onTabChange={setActiveTab}
@@ -99,9 +99,25 @@ export default function App() {
         modelError={Boolean(modelError)}
       />
 
-      <main className="relative flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden">
+      <main className="relative flex-1 flex flex-col min-w-0">
         <div className={`${pageClass} ${activeTab === 'spreadsheets' ? '' : 'hidden'}`}>
-          <SpreadsheetPage />
+          <SpreadsheetPage
+            settings={
+              <ModelSettings
+                modelLoading={modelLoading}
+                activeProvider={activeProvider}
+                threshold={threshold}
+                regexRules={regexRules}
+                regexRegion={regexRegion}
+                replacementMode={replacementMode}
+                onSwitchProvider={handleSwitchProvider}
+                onThresholdChange={handleThresholdChange}
+                onRegexChange={handleRegexChange}
+                onRegexRegionChange={handleRegexRegionChange}
+                onReplacementModeChange={handleReplacementModeChange}
+              />
+            }
+          />
         </div>
         <div className={`${pageClass} ${activeTab === 'documents' ? '' : 'hidden'}`}>
           <DocumentPage
@@ -150,9 +166,6 @@ export default function App() {
       </main>
 
       <MobileTabBar activeTab={activeTab} onTabChange={setActiveTab} />
-
-      {/* Owl mascot — perches on the active page's section chip */}
-      <OwlGuide routeKey={activeTab} hidden={modelLoading || anonymizing} />
     </div>
   );
 }

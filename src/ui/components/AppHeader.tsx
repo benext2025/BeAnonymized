@@ -15,7 +15,7 @@ interface AppHeaderProps {
 /** Floating glass header, modelled on the be-next.io navigation. */
 export function AppHeader({ activeTab, onTabChange, modelLoaded, modelLoading, modelError }: AppHeaderProps) {
   return (
-    <header className="relative z-40 shrink-0 px-3 pt-3 sm:px-4 sm:pt-4">
+    <header className="sticky top-0 z-40 shrink-0 px-3 pt-3 sm:px-4 sm:pt-4 bg-gradient-to-b from-background from-40% to-transparent">
       <div className="glass mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-[20px] border border-border/70 py-2 ps-4 pe-2 shadow-[0_8px_30px_-18px_rgb(1_24_66/0.35)] sm:rounded-[24px] sm:py-2.5 sm:ps-5 sm:pe-2.5">
         <a href="/" className="group inline-flex min-w-0 items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label="Confidia">
           <Logo variant="full" tagline="by BE-NEXT" taglineClassName="hidden md:block" />

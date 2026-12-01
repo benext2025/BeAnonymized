@@ -6,20 +6,16 @@ import { TextInput } from './TextInput.tsx';
 import { TextOutput } from './TextOutput.tsx';
 import { EntityTable } from './EntityTable.tsx';
 import { DeAnonymize } from './DeAnonymize.tsx';
+import { ModelSettings } from './ModelSettings.tsx';
+import { BrandLoader } from './BrandLoader.tsx';
 import { PageHeader } from './PageHeader.tsx';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
-import { Slider } from '@/components/ui/slider';
 import { Card, CardContent } from '@/components/ui/card';
-import { Switch } from '@/components/ui/switch';
 import { Input } from '@/components/ui/input';
-import { Select } from '@/components/ui/select';
-import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/components/ui/accordion';
-import { ArrowRight, Settings, Plus, X, FileText, Download, Sparkles } from 'lucide-react';
-import { PROVIDERS, REGEX_REGIONS } from '../../core/engine.ts';
+import { ArrowRight, Plus, X, FileText, Download, Sparkles } from 'lucide-react';
 import { useTranslation } from '../../i18n/LanguageContext.tsx';
-import { Owl } from './mascot/Owl.tsx';
 
 function formatBytes(bytes: number): string {
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
@@ -72,7 +68,6 @@ interface Props {
 export function DocumentPage(props: Props) {
   const { t, language } = useTranslation();
 
-  const [settingsOpen, setSettingsOpen] = useState(false);
   const [newLabelInput, setNewLabelInput] = useState('');
   const [labelsExpanded, setLabelsExpanded] = useState(false);
 
@@ -98,15 +93,16 @@ export function DocumentPage(props: Props) {
   ];
 
   return (
-    <div className="h-full flex flex-col min-h-0">
+    <div className="flex flex-col">
       {/* Model download overlay */}
       {props.modelLoading && (
         <div className="fixed inset-0 z-40 app-backdrop flex items-center justify-center animate-in fade-in-0 duration-300">
           <Card className="relative max-w-sm w-full mx-6 shadow-lg">
             <CardContent className="pt-8 pb-8 text-center">
-              <div className="owl-hovering mx-auto mb-2 h-[68px] w-[104px]">
-                <Owl pose="hovering" className="h-full w-full [filter:drop-shadow(0_10px_14px_var(--halo))]" />
-              </div>
+              <BrandLoader
+                progress={props.downloadProgress && props.downloadProgress.total > 0 ? progressPercent : null}
+                className="mx-auto mb-4"
+              />
               <h2 className="font-display text-2xl tracking-tight text-foreground font-bold mb-3">Confidia</h2>
               <p className="text-sm text-muted-foreground mb-6 font-body">{t.loading.preparingEngine}</p>
               <Progress value={progressPercent} className="mb-3" />
@@ -161,108 +157,25 @@ export function DocumentPage(props: Props) {
         description={t.step1.description}
         actions={
           <>
-            <Dialog open={settingsOpen} onOpenChange={setSettingsOpen}>
-              <DialogTrigger asChild>
-                <Button variant="outline" className="gap-2 max-sm:w-10 max-sm:px-0" aria-label={t.settings.detectionModel}>
-                  <Settings className="w-4 h-4" />
-                  <span className="hidden sm:inline">{t.settings.detectionModel}</span>
-                </Button>
-              </DialogTrigger>
-              <DialogContent className="sm:max-w-xl">
-                <DialogHeader>
-                  <DialogTitle>{t.settings.detectionModel}</DialogTitle>
-                </DialogHeader>
-                <div className="space-y-5">
-                  <div className="space-y-2">
-                    {PROVIDERS.map((p) => {
-                      const modelT = t.settings.models[p.id as keyof typeof t.settings.models];
-                      return (
-                        <button
-                          key={p.id}
-                          onClick={() => { setSettingsOpen(false); props.handleSwitchProvider(p.id); }}
-                          disabled={props.modelLoading}
-                          className={`w-full text-start px-4 py-3 border rounded-[14px] transition-all duration-200 cursor-pointer ${
-                            props.activeProvider === p.id
-                              ? 'border-accent bg-accent/10 text-foreground ring-4 ring-accent/15'
-                              : 'border-border text-foreground/80 hover:border-foreground/25 hover:bg-surface-subtle'
-                          } disabled:opacity-50 disabled:cursor-not-allowed`}
-                        >
-                          <p className="text-sm font-medium">{modelT?.label ?? p.label}</p>
-                          <p className="text-xs text-muted-foreground mt-0.5">{modelT?.description ?? p.description}</p>
-                        </button>
-                      );
-                    })}
-                  </div>
-
-                  <div className="border-t border-border pt-4">
-                    <div className="flex items-center justify-between mb-2">
-                      <span className="label-meta text-muted-foreground">{t.settings.detectionSensitivity}</span>
-                      <span className="label-meta text-foreground">{Math.round((1 - props.threshold) * 100)}%</span>
-                    </div>
-                    <Slider
-                      min={5} max={95} step={1}
-                      value={[Math.round((1 - props.threshold) * 100)]}
-                      onValueChange={([v]) => props.handleThresholdChange(1 - v / 100)}
-                    />
-                    <div className="flex justify-between mt-1.5">
-                      <span className="label-meta text-muted-foreground">{t.settings.fewerMatches}</span>
-                      <span className="label-meta text-muted-foreground">{t.settings.moreMatches}</span>
-                    </div>
-                    <p className="text-xs text-muted-foreground leading-relaxed mt-3">{t.settings.sensitivityExplanation}</p>
-                  </div>
-
-                  <div className="border-t border-border pt-4">
-                    <label className="flex items-center justify-between cursor-pointer gap-4">
-                      <div>
-                        <p className="text-sm font-medium text-foreground">{t.settings.regexRules}</p>
-                        <p className="text-xs text-muted-foreground mt-0.5">{t.settings.regexRulesDescription}</p>
-                      </div>
-                      <Switch checked={props.regexRules} onCheckedChange={props.handleRegexChange} />
-                    </label>
-                    {props.regexRules && (
-                      <div className="mt-3">
-                        <span className="label-meta text-muted-foreground">{t.settings.regexRegion}</span>
-                        <Select
-                          value={props.regexRegion}
-                          onChange={(e) => props.handleRegexRegionChange(e.target.value as RegexRegionId)}
-                          className="mt-1.5 h-9 text-xs"
-                        >
-                          {REGEX_REGIONS.map((r) => (
-                            <option key={r} value={r}>{t.settings.regexRegions[r] ?? r}</option>
-                          ))}
-                        </Select>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="border-t border-border pt-4">
-                    <span className="label-meta text-muted-foreground">{t.settings.replacementStyle}</span>
-                    <div className="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
-                      {(['labeled', 'blanked'] as const).map((mode) => (
-                        <button
-                          key={mode}
-                          onClick={() => props.handleReplacementModeChange(mode)}
-                          className={`text-start px-4 py-3 border rounded-[14px] transition-all duration-200 cursor-pointer ${
-                            props.replacementMode === mode
-                              ? 'border-accent bg-accent/10 text-foreground ring-4 ring-accent/15'
-                              : 'border-border text-foreground/80 hover:border-foreground/25 hover:bg-surface-subtle'
-                          }`}
-                        >
-                          <p className="text-sm font-medium">{mode === 'labeled' ? t.settings.labeledPlaceholders : t.settings.blankedOut}</p>
-                          <p className="text-xs text-muted-foreground mt-0.5">{mode === 'labeled' ? t.settings.labeledDescription : t.settings.blankedDescription}</p>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </DialogContent>
-            </Dialog>
+            <ModelSettings
+              modelLoading={props.modelLoading}
+              activeProvider={props.activeProvider}
+              threshold={props.threshold}
+              regexRules={props.regexRules}
+              regexRegion={props.regexRegion}
+              replacementMode={props.replacementMode}
+              onSwitchProvider={props.handleSwitchProvider}
+              onThresholdChange={props.handleThresholdChange}
+              onRegexChange={props.handleRegexChange}
+              onRegexRegionChange={props.handleRegexRegionChange}
+              onReplacementModeChange={props.handleReplacementModeChange}
+            />
           </>
         }
       />
 
       {/* Scrollable content */}
-      <div className="flex-1 min-h-0 overflow-auto -mx-2 px-2 pb-4">
+      <div className="pb-4">
         {/* Step strip */}
         <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-5">
           {steps.map((step, i) => (
@@ -372,7 +285,7 @@ export function DocumentPage(props: Props) {
         </div>
 
         {/* Redact CTA */}
-        <div className="sticky bottom-0 z-30 py-4 -mx-2 px-2 mt-1">
+        <div className="sticky bottom-[calc(env(safe-area-inset-bottom)+5.25rem)] sm:bottom-0 z-30 py-4 mt-1">
           <div className="mx-auto flex max-w-md flex-col items-center gap-2 rounded-[22px] border border-border bg-card/95 backdrop-blur-md px-3 py-3 sm:px-4 shadow-lg">
             <Button
               onClick={props.anonymize}

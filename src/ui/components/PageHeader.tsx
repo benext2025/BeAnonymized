@@ -13,10 +13,7 @@ export function PageHeader({ title, description, actions }: PageHeaderProps) {
   return (
     <div className="mb-5 flex flex-col gap-4 sm:mb-6 sm:flex-row sm:items-end sm:justify-between animate-rise">
       <div className="min-w-0">
-        {/* Section chip — the owl mascot perches here */}
-        <span
-          data-owl-perch
-          className="section-chip mb-3 inline-flex items-center gap-2 rounded-full border border-border bg-card/80 py-1 ps-2.5 pe-10 text-xs font-medium text-foreground/80"
+        <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-border bg-card/80 py-1 ps-2.5 pe-3 text-xs font-medium text-foreground/80"
         >
           <ShieldCheck className="h-3.5 w-3.5 text-success" />
           {t.header.tagline}

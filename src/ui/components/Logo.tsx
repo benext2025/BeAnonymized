@@ -1,4 +1,4 @@
-import { Dart } from './mascot/Owl.tsx';
+import { Dart } from './brand/Dart.tsx';
 
 interface LogoProps {
   className?: string;
