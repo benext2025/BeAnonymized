@@ -8,7 +8,6 @@ import { EntityTable } from './EntityTable.tsx';
 import { DeAnonymize } from './DeAnonymize.tsx';
 import { PageHeader } from './PageHeader.tsx';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Slider } from '@/components/ui/slider';
 import { Card, CardContent } from '@/components/ui/card';
@@ -20,7 +19,7 @@ import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from '@/
 import { ArrowRight, Settings, Plus, X, FileText, Download, Sparkles } from 'lucide-react';
 import { PROVIDERS, REGEX_REGIONS } from '../../core/engine.ts';
 import { useTranslation } from '../../i18n/LanguageContext.tsx';
-import { Logo } from './Logo.tsx';
+import { Owl } from './mascot/Owl.tsx';
 
 function formatBytes(bytes: number): string {
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(0)} KB`;
@@ -102,23 +101,25 @@ export function DocumentPage(props: Props) {
     <div className="h-full flex flex-col min-h-0">
       {/* Model download overlay */}
       {props.modelLoading && (
-        <div className="fixed inset-0 z-40 bg-background/95 flex items-center justify-center">
-          <Card className="max-w-sm w-full mx-6 border-primary/20 shadow-lg">
+        <div className="fixed inset-0 z-40 app-backdrop flex items-center justify-center animate-in fade-in-0 duration-300">
+          <Card className="relative max-w-sm w-full mx-6 shadow-lg">
             <CardContent className="pt-8 pb-8 text-center">
-              <Logo className="h-10 w-auto mx-auto mb-3" />
-              <h2 className="font-display text-xl tracking-tight text-primary font-semibold mb-4">Confidia</h2>
-              <p className="text-sm text-muted mb-6 font-body">{t.loading.preparingEngine}</p>
+              <div className="owl-hovering mx-auto mb-2 h-[68px] w-[104px]">
+                <Owl pose="hovering" className="h-full w-full [filter:drop-shadow(0_10px_14px_var(--halo))]" />
+              </div>
+              <h2 className="font-display text-2xl tracking-tight text-foreground font-bold mb-3">Confidia</h2>
+              <p className="text-sm text-muted-foreground mb-6 font-body">{t.loading.preparingEngine}</p>
               <Progress value={progressPercent} className="mb-3" />
               {props.downloadProgress ? (
-                <p className="label-meta text-muted">
+                <p className="label-meta text-muted-foreground">
                   {props.downloadProgress.total > 0
                     ? t.loading.progress(formatBytes(props.downloadProgress.downloaded), formatBytes(props.downloadProgress.total), progressPercent)
                     : formatBytes(props.downloadProgress.downloaded)}
                 </p>
               ) : (
-                <p className="label-meta text-muted">{t.loading.initializing}</p>
+                <p className="label-meta text-muted-foreground">{t.loading.initializing}</p>
               )}
-              <p className="label-meta text-muted mt-4">
+              <p className="label-meta text-muted-foreground mt-4">
                 {props.downloadProgress && props.downloadProgress.total > 0
                   ? t.loading.oneTimeSetupWithSize(formatBytes(props.downloadProgress.total))
                   : t.loading.oneTimeSetup}
@@ -133,22 +134,22 @@ export function DocumentPage(props: Props) {
 
       {/* Anonymizing overlay */}
       {props.anonymizing && (
-        <div className="fixed inset-0 z-40 bg-background/80 flex items-center justify-center">
-          <Card className="border-primary/20 shadow-lg">
+        <div className="fixed inset-0 z-40 bg-background/70 backdrop-blur-sm flex items-center justify-center animate-in fade-in-0 duration-200">
+          <Card className="shadow-lg">
             <CardContent className="pt-8 pb-8 px-10 text-center">
               <div className="flex justify-center gap-[6px] mb-6">
                 {[0, 1, 2, 3, 4].map((i) => (
-                  <div key={i} className="w-2 h-8 bg-primary/20 rounded-full" style={{ animation: 'redact-bar 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite', animationDelay: `${i * 0.15}s` }} />
+                  <div key={i} className="w-2 h-8 bg-accent rounded-full" style={{ animation: 'redact-bar 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite', animationDelay: `${i * 0.15}s` }} />
                 ))}
               </div>
-              <p className="font-display text-base font-bold mb-1 uppercase tracking-tight">{t.anonymizing.title}</p>
+              <p className="font-display text-lg font-bold mb-1 tracking-tight">{t.anonymizing.title}</p>
               {props.detectionProgress !== null && (
                 <div className="w-48 mx-auto mt-3 mb-2">
                   <Progress value={Math.round(props.detectionProgress * 100)} className="h-1.5" />
                   <p className="text-[10px] text-muted-foreground mt-1">{Math.round(props.detectionProgress * 100)}%</p>
                 </div>
               )}
-              <p className="text-sm text-muted font-body">{t.anonymizing.description}</p>
+              <p className="text-sm text-muted-foreground font-body">{t.anonymizing.description}</p>
             </CardContent>
           </Card>
         </div>
@@ -160,17 +161,14 @@ export function DocumentPage(props: Props) {
         description={t.step1.description}
         actions={
           <>
-            <Badge variant={props.modelLoaded ? 'success' : props.modelError ? 'destructive' : 'warning'}>
-              <span className={`w-1.5 h-1.5 rounded-full ${props.modelLoaded ? 'bg-success' : props.modelError ? 'bg-destructive' : 'bg-warning animate-pulse'}`} />
-              {props.modelLoaded ? t.header.ready : props.modelError ? t.header.error : t.header.notReady}
-            </Badge>
             <Dialog open={settingsOpen} onOpenChange={setSettingsOpen}>
               <DialogTrigger asChild>
-                <Button variant="outline" size="icon">
+                <Button variant="outline" className="gap-2 max-sm:w-10 max-sm:px-0" aria-label={t.settings.detectionModel}>
                   <Settings className="w-4 h-4" />
+                  <span className="hidden sm:inline">{t.settings.detectionModel}</span>
                 </Button>
               </DialogTrigger>
-              <DialogContent>
+              <DialogContent className="sm:max-w-xl">
                 <DialogHeader>
                   <DialogTitle>{t.settings.detectionModel}</DialogTitle>
                 </DialogHeader>
@@ -183,10 +181,10 @@ export function DocumentPage(props: Props) {
                           key={p.id}
                           onClick={() => { setSettingsOpen(false); props.handleSwitchProvider(p.id); }}
                           disabled={props.modelLoading}
-                          className={`w-full text-start px-4 py-3 border rounded-lg transition-colors cursor-pointer ${
+                          className={`w-full text-start px-4 py-3 border rounded-[14px] transition-all duration-200 cursor-pointer ${
                             props.activeProvider === p.id
-                              ? 'border-primary bg-primary/5 text-foreground ring-1 ring-primary/20'
-                              : 'border-border text-muted hover:border-primary/40'
+                              ? 'border-accent bg-accent/10 text-foreground ring-4 ring-accent/15'
+                              : 'border-border text-foreground/80 hover:border-foreground/25 hover:bg-surface-subtle'
                           } disabled:opacity-50 disabled:cursor-not-allowed`}
                         >
                           <p className="text-sm font-medium">{modelT?.label ?? p.label}</p>
@@ -244,10 +242,10 @@ export function DocumentPage(props: Props) {
                         <button
                           key={mode}
                           onClick={() => props.handleReplacementModeChange(mode)}
-                          className={`text-start px-4 py-3 border rounded-lg transition-colors cursor-pointer ${
+                          className={`text-start px-4 py-3 border rounded-[14px] transition-all duration-200 cursor-pointer ${
                             props.replacementMode === mode
-                              ? 'border-primary bg-primary/5 text-foreground ring-1 ring-primary/20'
-                              : 'border-border text-muted hover:border-primary/40'
+                              ? 'border-accent bg-accent/10 text-foreground ring-4 ring-accent/15'
+                              : 'border-border text-foreground/80 hover:border-foreground/25 hover:bg-surface-subtle'
                           }`}
                         >
                           <p className="text-sm font-medium">{mode === 'labeled' ? t.settings.labeledPlaceholders : t.settings.blankedOut}</p>
@@ -266,18 +264,23 @@ export function DocumentPage(props: Props) {
       {/* Scrollable content */}
       <div className="flex-1 min-h-0 overflow-auto -mx-2 px-2 pb-4">
         {/* Step strip */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+        <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-5">
           {steps.map((step, i) => (
-            <div key={i} className="flex items-center gap-3 bg-white border border-border rounded-xl px-4 py-3 shadow-xs">
-              <span className={`w-7 h-7 shrink-0 rounded-full flex items-center justify-center text-xs font-bold ${
-                i === 0 ? 'bg-accent text-primary' : 'bg-primary/10 text-primary'
+            <div
+              key={i}
+              className="group relative overflow-hidden flex flex-col items-start sm:flex-row sm:items-center gap-2 sm:gap-3.5 bg-card/80 border border-border rounded-[16px] sm:rounded-[18px] p-3 sm:px-4 sm:py-3.5 shadow-xs transition-all duration-500 ease-[cubic-bezier(.22,1,.36,1)] hover:-translate-y-0.5 hover:shadow-card animate-rise"
+              style={{ animationDelay: `${80 + i * 70}ms` }}
+            >
+              <span className={`font-display w-8 h-8 sm:w-9 sm:h-9 shrink-0 rounded-[10px] sm:rounded-[12px] flex items-center justify-center text-sm font-bold transition-colors ${
+                i === 0 ? 'bg-accent text-accent-foreground' : 'bg-surface-strong text-foreground group-hover:bg-accent/30'
               }`}>
-                {i + 1}
+                0{i + 1}
               </span>
-              <div className="min-w-0">
-                <p className="text-xs font-semibold text-foreground truncate">{step.label}</p>
-                <p className="text-[11px] text-muted-foreground truncate">{step.text}</p>
+              <div className="min-w-0 max-w-full">
+                <p className="text-xs sm:text-[13px] font-semibold text-foreground truncate max-w-full">{step.label}</p>
+                <p className="hidden sm:block text-xs text-muted-foreground truncate">{step.text}</p>
               </div>
+              <span aria-hidden className="absolute inset-x-4 bottom-0 h-px origin-left scale-x-0 bg-accent transition-transform duration-500 group-hover:scale-x-100" />
             </div>
           ))}
         </div>
@@ -294,7 +297,7 @@ export function DocumentPage(props: Props) {
             <AccordionItem value="labels">
               <AccordionTrigger>
                 <div className="flex items-baseline gap-2 min-w-0">
-                  <Sparkles className="w-4 h-4 shrink-0 self-center text-accent" />
+                  <Sparkles className="w-4 h-4 shrink-0 self-center text-success" />
                   <span className="text-sm font-semibold">{t.settings.customLabels}</span>
                   {!labelsExpanded && props.customLabels.length > 0 && (
                     <span className="text-[11px] text-muted-foreground font-mono truncate">{props.customLabels.join(', ')}</span>
@@ -302,7 +305,7 @@ export function DocumentPage(props: Props) {
                 </div>
               </AccordionTrigger>
               <AccordionContent>
-                <div className="border border-t-0 border-border rounded-b-xl bg-white p-4">
+                <div className="border border-t-0 border-border rounded-b-[18px] bg-card p-4">
                   <p className="text-xs text-muted-foreground mb-3">{t.settings.customLabelsDescription}</p>
                   <div className="flex items-center gap-2 flex-wrap">
                     <Input
@@ -317,9 +320,9 @@ export function DocumentPage(props: Props) {
                       <Plus className="w-3 h-3" /> {t.settings.addLabel}
                     </Button>
                     {props.customLabels.map((label) => (
-                      <span key={label} className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 bg-primary/10 text-primary font-mono rounded-full">
+                      <span key={label} className="inline-flex items-center gap-1.5 text-xs px-3 py-1.5 bg-accent/15 border border-accent/40 text-foreground font-mono rounded-full">
                         {label}
-                        <button onClick={() => handleRemoveLabel(label)} className="text-primary/50 hover:text-destructive transition-colors cursor-pointer" aria-label={`Remove ${label}`}>
+                        <button onClick={() => handleRemoveLabel(label)} className="text-foreground/50 hover:text-destructive transition-colors cursor-pointer" aria-label={`Remove ${label}`}>
                           <X className="w-3 h-3" />
                         </button>
                       </span>
@@ -333,10 +336,10 @@ export function DocumentPage(props: Props) {
 
         {/* File bar */}
         {props.docxFileName && props.anonymizedText && (
-          <div className="flex items-center justify-between gap-3 bg-white border border-border rounded-xl px-4 py-2.5 mb-4 shadow-xs">
+          <div className="flex items-center justify-between gap-3 bg-card border border-border rounded-[16px] px-4 py-2.5 mb-4 shadow-xs animate-rise">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 bg-primary/5 border border-primary/15 flex items-center justify-center flex-shrink-0 rounded-lg">
-                <FileText className="w-4 h-4 text-primary" />
+              <div className="w-8 h-8 bg-accent/15 border border-accent/40 flex items-center justify-center flex-shrink-0 rounded-[10px]">
+                <FileText className="w-4 h-4 text-foreground" />
               </div>
               <p className="text-xs text-foreground truncate font-medium">{props.docxFileName}</p>
             </div>
@@ -349,7 +352,7 @@ export function DocumentPage(props: Props) {
         )}
 
         {/* Editor: two cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 animate-rise" style={{ animationDelay: '200ms' }}>
           <Card className="flex flex-col overflow-hidden p-0">
             <TextInput
               value={props.inputText}
@@ -369,22 +372,22 @@ export function DocumentPage(props: Props) {
         </div>
 
         {/* Redact CTA */}
-        <div className="sticky bottom-0 z-30 bg-background/95 backdrop-blur-sm py-4 -mx-2 px-2 mt-1">
-          <div className="flex flex-col items-center gap-2">
+        <div className="sticky bottom-0 z-30 py-4 -mx-2 px-2 mt-1">
+          <div className="mx-auto flex max-w-md flex-col items-center gap-2 rounded-[22px] border border-border bg-card/95 backdrop-blur-md px-3 py-3 sm:px-4 shadow-lg">
             <Button
               onClick={props.anonymize}
               disabled={!props.inputText.trim() || props.anonymizing}
               variant="accent"
               size="lg"
-              className="gap-2 px-12 uppercase tracking-[0.12em] text-sm"
+              className="group w-full gap-2 px-12 text-[15px] tracking-wide"
             >
-              {props.anonymizing ? t.redactButton.redacting : <>{t.redactButton.redact} <ArrowRight className={`w-4 h-4 ${language === 'ar' ? 'rotate-180' : ''}`} /></>}
+              {props.anonymizing ? t.redactButton.redacting : <>{t.redactButton.redact} <ArrowRight className={`w-4 h-4 transition-transform duration-300 ${language === 'ar' ? 'rotate-180 group-hover:-translate-x-1' : 'group-hover:translate-x-1'}`} /></>}
             </Button>
-            <p className="label-meta text-muted-foreground/60">{t.redactButton.shortcutHint}</p>
+            <p className="hidden sm:block label-meta text-muted-foreground">{t.redactButton.shortcutHint}</p>
             {props.detectionError && (
-              <div className="max-w-lg w-full border border-destructive bg-destructive/5 p-4 text-center rounded-xl">
+              <div className="max-w-lg w-full border border-destructive/40 bg-destructive/10 p-4 text-center rounded-[16px]">
                 <p className="text-sm font-sans font-semibold text-destructive uppercase tracking-wider">Detection failed</p>
-                <p className="text-xs text-muted mt-1.5">The model could not process this text. Please try again or refresh the page.</p>
+                <p className="text-xs text-muted-foreground mt-1.5">The model could not process this text. Please try again or refresh the page.</p>
               </div>
             )}
           </div>
@@ -405,9 +408,9 @@ export function DocumentPage(props: Props) {
         {props.replacementMode === 'labeled' && props.entries.length > 0 && (
           <div className="mt-10">
             <div className="flex items-center gap-3 mb-4">
-              <span className="w-8 h-8 shrink-0 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-sm font-bold">2</span>
+              <span className="font-display w-10 h-10 shrink-0 rounded-[12px] bg-primary text-primary-foreground flex items-center justify-center text-sm font-bold">02</span>
               <div>
-                <h2 className="font-display text-lg font-bold text-foreground tracking-tight leading-tight">{t.step2.title}</h2>
+                <h2 className="font-display text-xl font-bold text-foreground tracking-tight leading-tight">{t.step2.title}</h2>
                 <p className="text-sm text-muted-foreground mt-0.5 leading-relaxed">{t.step2.description}</p>
               </div>
             </div>

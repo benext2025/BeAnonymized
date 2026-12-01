@@ -12,6 +12,8 @@ export const pl: Translations = {
     offline: 'Offline',
     edition: '',
     tagline: 'Lokalna redakcja PII',
+    themeLight: 'Tryb jasny',
+    themeDark: 'Tryb ciemny',
   },
   settings: {
     detectionSensitivity: 'Czułość wykrywania',

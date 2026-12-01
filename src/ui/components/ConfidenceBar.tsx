@@ -11,7 +11,7 @@ export function ConfidenceBar({ confidence, size = 'sm' }: ConfidenceBarProps) {
 
   return (
     <div className="flex items-center gap-2">
-      <div className={`${widthClass} bg-secondary h-1.5 overflow-hidden rounded-full`}>
+      <div className={`${widthClass} bg-surface-strong h-1.5 overflow-hidden rounded-full`}>
         <div
           className={`h-full rounded-full transition-all ${colorClass}`}
           style={{ width: `${pct}%` }}

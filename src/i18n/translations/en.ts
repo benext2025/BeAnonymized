@@ -12,6 +12,8 @@ export const en: Translations = {
     offline: 'Offline',
     edition: '',
     tagline: 'Local PII redaction',
+    themeLight: 'Light mode',
+    themeDark: 'Dark mode',
   },
   settings: {
     detectionSensitivity: 'Detection Sensitivity',

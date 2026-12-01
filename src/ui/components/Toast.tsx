@@ -43,27 +43,28 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={{ showToast }}>
       {children}
-      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 pointer-events-none">
+      <div className="fixed bottom-28 sm:bottom-6 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 pointer-events-none">
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className="pointer-events-auto flex items-center gap-3 bg-foreground text-primary-foreground px-4 py-3 shadow-lg animate-toast-in rounded-md"
+            className="pointer-events-auto flex items-center gap-3 bg-[#011842] text-white ps-3 pe-3 py-2.5 shadow-lg animate-toast-in rounded-[14px] border border-white/10 dark:bg-[#F5F5F5] dark:text-[#020C22] dark:border-black/5"
           >
-            <span className="text-xs font-sans font-medium uppercase tracking-wider">{toast.message}</span>
+            <span className="h-2 w-2 shrink-0 rounded-full bg-[#AFD137]" />
+            <span className="text-sm font-medium">{toast.message}</span>
             {toast.action && (
               <button
                 onClick={() => {
                   toast.action!.onClick();
                   dismiss(toast.id);
                 }}
-                className="text-xs font-sans font-bold uppercase tracking-wider text-accent hover:text-accent/80 transition-colors cursor-pointer ml-2"
+                className="text-sm font-semibold text-[#AFD137] dark:text-[#3F7D1E] hover:underline underline-offset-4 transition-colors cursor-pointer ms-2"
               >
                 {toast.action.label}
               </button>
             )}
             <button
               onClick={() => dismiss(toast.id)}
-              className="text-primary-foreground/50 hover:text-primary-foreground transition-colors cursor-pointer ml-1"
+              className="opacity-50 hover:opacity-100 transition-opacity cursor-pointer ms-1"
               aria-label="Dismiss"
             >
               <X className="w-3 h-3" />

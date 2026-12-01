@@ -183,15 +183,15 @@ export function TextInput({ value, onChange, onClear, entities, onAddEntity, onR
       onDrop={onLoadDocx ? handleDrop : undefined}
     >
       {/* Header bar */}
-      <div className="flex items-center justify-between h-12 relative border-b border-border px-4 bg-background/60">
+      <div className="flex items-center justify-between h-14 relative border-b border-border px-4">
         <div className="flex items-center gap-2">
-          <span className="w-6 h-6 rounded-md bg-primary/10 flex items-center justify-center text-[11px] font-bold text-primary">1</span>
+          <span className="font-display w-7 h-7 rounded-[9px] bg-surface-strong flex items-center justify-center text-[11px] font-bold text-foreground">01</span>
           <h3 className="font-display text-sm text-foreground font-semibold">
             {t.textInput.title}
           </h3>
         </div>
         {value && (
-          <Button variant="ghost" size="sm" onClick={docxFileName ? onRemoveDocx : onClear} className="gap-1.5 h-7 text-muted hover:bg-secondary hover:text-foreground">
+          <Button variant="ghost" size="sm" onClick={docxFileName ? onRemoveDocx : onClear} className="gap-1.5 h-7 text-muted-foreground hover:bg-surface-strong hover:text-foreground">
             <X className="w-3 h-3" />
             {t.textInput.clear}
           </Button>
@@ -209,9 +209,9 @@ export function TextInput({ value, onChange, onClear, entities, onAddEntity, onR
       <div className="min-h-[200px] relative flex-1">
         {/* Drag overlay */}
         {isDragging && (
-          <div className="absolute inset-0 z-20 bg-background/95 border border-dashed border-muted flex flex-col items-center justify-center gap-3 pointer-events-none">
-            <div className="w-12 h-12 border border-muted flex items-center justify-center rounded-md">
-              <Upload className="w-6 h-6 text-foreground" />
+          <div className="absolute inset-2 z-20 rounded-[16px] bg-accent/10 backdrop-blur-sm border-2 border-dashed border-accent flex flex-col items-center justify-center gap-3 pointer-events-none">
+            <div className="w-12 h-12 bg-accent text-accent-foreground flex items-center justify-center rounded-[14px] animate-bounce">
+              <Upload className="w-6 h-6" />
             </div>
             <p className="text-sm font-medium text-foreground">{t.textInput.dragging}</p>
           </div>
@@ -263,8 +263,8 @@ export function TextInput({ value, onChange, onClear, entities, onAddEntity, onR
           /* Loaded file — read-only text preview */
           <div className="p-4 text-sm leading-relaxed whitespace-pre-wrap break-words text-foreground font-light overflow-auto max-h-[60vh]">
             {/* File loaded banner */}
-            <div className="flex items-center gap-3 mb-4 px-3 py-2.5 bg-primary/5 border border-border rounded-md">
-              <div className="w-8 h-8 bg-primary flex items-center justify-center flex-shrink-0 rounded-md">
+            <div className="flex items-center gap-3 mb-4 px-3 py-2.5 bg-surface-subtle border border-border rounded-[14px]">
+              <div className="w-8 h-8 bg-primary flex items-center justify-center flex-shrink-0 rounded-[10px]">
                 <FileText className="w-4 h-4 text-primary-foreground" />
               </div>
               <div className="min-w-0 flex-1">
@@ -289,7 +289,7 @@ export function TextInput({ value, onChange, onClear, entities, onAddEntity, onR
               value={value}
               onChange={(e) => onChange(e.target.value)}
               placeholder={t.textInput.placeholder}
-              className={`w-full bg-transparent p-4 text-foreground placeholder:text-muted resize-none focus:outline-none text-sm leading-relaxed ${showEmptyState ? 'min-h-[140px]' : 'min-h-[200px]'}`}
+              className={`w-full bg-transparent p-4 text-foreground placeholder:text-muted-foreground resize-none focus:outline-none text-sm leading-relaxed ${showEmptyState ? 'min-h-[140px]' : 'min-h-[200px]'}`}
               style={{ fieldSizing: 'content' } as React.CSSProperties}
             />
             {/* Upload section — only visible when empty */}
@@ -303,12 +303,12 @@ export function TextInput({ value, onChange, onClear, entities, onAddEntity, onR
                 <div className="px-4 py-3 space-y-3">
                   <button
                     onClick={() => fileInputRef.current?.click()}
-                    className="w-full flex items-center gap-4 p-4 border border-dashed border-border hover:border-primary/40 transition-all cursor-pointer group rounded-md"
+                    className="w-full flex items-center gap-4 p-4 border-2 border-dashed border-border hover:border-accent hover:bg-accent/5 transition-all duration-300 cursor-pointer group rounded-[16px]"
                   >
-                    <div className="w-10 h-10 bg-primary/5 group-hover:bg-primary flex items-center justify-center flex-shrink-0 transition-colors rounded-md">
-                      <FileText className="w-5 h-5 text-muted-foreground group-hover:text-primary-foreground transition-colors" />
+                    <div className="w-11 h-11 bg-surface-strong group-hover:bg-accent flex items-center justify-center flex-shrink-0 transition-all duration-300 rounded-[12px] group-hover:-rotate-6">
+                      <FileText className="w-5 h-5 text-muted-foreground group-hover:text-accent-foreground transition-colors" />
                     </div>
-                    <div className="text-left">
+                    <div className="text-start">
                       <p className="text-xs font-medium text-foreground">
                         {t.textInput.uploadDocx}
                       </p>
@@ -325,7 +325,7 @@ export function TextInput({ value, onChange, onClear, entities, onAddEntity, onR
       </div>
 
       {/* Footer bar */}
-      <div className="border-t border-border px-4 py-2 bg-background flex items-center justify-between">
+      <div className="border-t border-border px-4 py-2.5 bg-surface-subtle flex items-center justify-between">
         <p className="label-meta text-muted-foreground">
           {value ? t.textInput.wordCount(wordCount) : '\u00A0'}
         </p>

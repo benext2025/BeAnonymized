@@ -12,11 +12,11 @@ export function EntityMark({ color, children, style, ...props }: EntityMarkProps
     <mark
       {...props}
       style={{
-        backgroundColor: color + '20',
+        backgroundColor: color + '24',
         borderBottom: `2px solid ${color}`,
-        color,
-        padding: '1px 3px',
-        borderRadius: '2px',
+        color: `color-mix(in srgb, ${color} 72%, var(--foreground))`,
+        padding: '1px 4px',
+        borderRadius: '4px',
         ...style,
       }}
     >
@@ -34,8 +34,8 @@ export function EntityBadge({ type, label }: EntityBadgeProps) {
   const color = ENTITY_COLORS[type];
   return (
     <span
-      className="inline-flex items-center gap-1.5 px-2 py-0.5 text-xs font-medium rounded-sm"
-      style={{ backgroundColor: color + '20', color }}
+      className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-medium rounded-full"
+      style={{ backgroundColor: color + '22', color: `color-mix(in srgb, ${color} 72%, var(--foreground))` }}
     >
       <span className="w-2 h-2 rounded-full" style={{ backgroundColor: color }} />
       {label}

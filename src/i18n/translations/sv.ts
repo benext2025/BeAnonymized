@@ -12,6 +12,8 @@ export const sv: Translations = {
     offline: 'Offline',
     edition: '',
     tagline: 'Lokal PII-maskering',
+    themeLight: 'Ljust läge',
+    themeDark: 'Mörkt läge',
   },
   settings: {
     detectionSensitivity: 'Detektionskänslighet',

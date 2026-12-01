@@ -68,15 +68,15 @@ export function TextOutput({ value, entries, loading }: TextOutputProps) {
 
   return (
     <div className="flex flex-col h-full">
-      <div className="flex items-center justify-between h-12 relative border-b border-border px-4 bg-background/60">
+      <div className="flex items-center justify-between h-14 relative border-b border-border px-4">
         <div className="flex items-center gap-2">
-          <span className="w-6 h-6 rounded-md bg-accent/25 flex items-center justify-center text-[11px] font-bold text-primary">2</span>
+          <span className="font-display w-7 h-7 rounded-[9px] bg-accent flex items-center justify-center text-[11px] font-bold text-accent-foreground">02</span>
           <h3 className="font-display text-sm text-foreground font-semibold">
             {t.textOutput.title}
           </h3>
         </div>
         {value && (
-          <Button variant="ghost" size="sm" onClick={handleCopy} className="gap-1.5 h-7 text-muted hover:bg-secondary hover:text-foreground">
+          <Button variant="ghost" size="sm" onClick={handleCopy} className="gap-1.5 h-7 text-muted-foreground hover:bg-surface-strong hover:text-foreground">
             {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
             {copied ? t.textOutput.copied : t.textOutput.copy}
           </Button>
@@ -104,23 +104,23 @@ export function TextOutput({ value, entries, loading }: TextOutputProps) {
         ) : (
           /* Empty state */
           <div className="flex flex-col items-center justify-center h-full min-h-[160px] text-center px-4">
-            <div className="w-10 h-10 bg-background border border-border flex items-center justify-center mb-4 rounded-md">
-              <Shield className="w-5 h-5 text-muted" />
+            <div className="w-12 h-12 bg-accent/15 border border-accent/40 flex items-center justify-center mb-4 rounded-[14px]">
+              <Shield className="w-5 h-5 text-success" />
             </div>
             <p className="text-sm text-foreground font-medium mb-4 font-display">{t.textOutput.emptyStateHint}</p>
-            <div className="space-y-2 text-left w-full max-w-[220px]">
+            <div className="space-y-2 text-start w-full max-w-[240px]">
               {[t.textOutput.emptyStateStep1, t.textOutput.emptyStateStep2, t.textOutput.emptyStateStep3].map((step, i) => (
                 <div key={i} className="flex items-start gap-2.5">
-                  <span className="w-4 h-4 bg-primary text-primary-foreground flex items-center justify-center flex-shrink-0 text-[9px] font-bold mt-0.5 rounded-sm">{i + 1}</span>
-                  <p className="text-xs text-muted leading-relaxed">{step}</p>
+                  <span className="w-5 h-5 bg-surface-strong text-foreground flex items-center justify-center flex-shrink-0 text-[10px] font-bold mt-0.5 rounded-[6px]">{i + 1}</span>
+                  <p className="text-xs text-muted-foreground leading-relaxed">{step}</p>
                 </div>
               ))}
             </div>
-            <p className="text-[11px] text-muted leading-relaxed mt-4 max-w-[240px] italic">{t.textOutput.emptyStateTip}</p>
+            <p className="text-[11px] text-muted-foreground leading-relaxed mt-4 max-w-[240px] italic">{t.textOutput.emptyStateTip}</p>
           </div>
         )}
       </div>
-      <div className="mt-auto border-t border-border px-4 py-2 bg-background">
+      <div className="mt-auto border-t border-border px-4 py-2.5 bg-surface-subtle">
         <p className="label-meta text-muted-foreground">&nbsp;</p>
       </div>
     </div>

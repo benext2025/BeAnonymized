@@ -2,20 +2,67 @@
 
 @plugin "tailwindcss-animate";
 
-/* Self-hosted fonts (no external requests, CSP-compliant) */
+/* `dark:` utilities follow the [data-theme] attribute set by ThemeProvider */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* ───────────────────────── Fonts (self-hosted, BE-NEXT design system) ───────────────────────── */
 @font-face {
-  font-family: 'Space Grotesk';
+  font-family: 'Sagace';
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 400;
   font-display: swap;
-  src: url('/fonts/space-grotesk-latin.woff2') format('woff2');
+  src: url('/fonts/sagace-400.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Inter';
+  font-family: 'Sagace';
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 500;
   font-display: swap;
-  src: url('/fonts/inter-latin.woff2') format('woff2');
+  src: url('/fonts/sagace-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Sagace';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/sagace-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/archivo-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/archivo-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Expo Arabic';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/expo-arabic-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Expo Arabic';
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url('/fonts/expo-arabic-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Expo Arabic';
+  font-style: normal;
+  font-weight: 700 800;
+  font-display: swap;
+  src: url('/fonts/expo-arabic-700.woff2') format('woff2');
 }
 @font-face {
   font-family: 'JetBrains Mono';
@@ -24,76 +71,151 @@
   font-display: swap;
   src: url('/fonts/jetbrains-mono-latin.woff2') format('woff2');
 }
-@font-face {
-  font-family: 'Noto Sans Arabic';
-  font-style: normal;
-  font-weight: 400 500;
-  font-display: swap;
-  src: url('/fonts/noto-sans-arabic-400.woff2') format('woff2');
+
+/* ───────────────────────── Theme tokens ───────────────────────── */
+:root {
+  color-scheme: light;
+
+  /* Brand constants */
+  --navy: #011842;
+  --navy-2: #0E2E8F;
+  --lime: #AFD137;
+  --lime-ink: #9BC22A;
+
+  /* Surfaces */
+  --background: #F4F6F9;
+  --foreground: #0B1628;
+  --card: #FFFFFF;
+  --card-foreground: #0B1628;
+  --popover: #FFFFFF;
+  --popover-foreground: #0B1628;
+  --surface-subtle: #FAFAFA;
+  --surface-strong: #EEF1F5;
+  --glass: rgb(255 255 255 / 0.72);
+
+  /* Actions */
+  --primary: #011842;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EEF1F5;
+  --secondary-foreground: #0B1628;
+  --accent: #AFD137;
+  --accent-foreground: #011842;
+
+  /* Text */
+  --muted: #EEF1F5;
+  --muted-foreground: #5B6880;
+
+  /* Status */
+  --destructive: #C10007;
+  --destructive-foreground: #FFFFFF;
+  --success: #3F7D1E;
+  --warning: #B7791F;
+
+  /* Lines */
+  --border: #E3E7ED;
+  --input: #D9DEE6;
+  --ring: #011842;
+
+  /* Effects */
+  --halo: rgb(14 46 143 / 0.22);
+  --card-shadow: 0 1px 2px rgb(1 24 66 / 0.04), 0 12px 32px -18px rgb(1 24 66 / 0.18);
+  --grid-line: rgb(1 24 66 / 0.045);
+  --glow-a: rgb(175 209 55 / 0.20);
+  --glow-b: rgb(29 95 224 / 0.12);
 }
-@font-face {
-  font-family: 'Noto Sans Arabic';
-  font-style: normal;
-  font-weight: 600 800;
-  font-display: swap;
-  src: url('/fonts/noto-sans-arabic-600.woff2') format('woff2');
+
+[data-theme=dark] {
+  color-scheme: dark;
+
+  --background: #0B0B0C;
+  --foreground: #F5F5F5;
+  --card: #161617;
+  --card-foreground: #F5F5F5;
+  --popover: #1C1C1E;
+  --popover-foreground: #F5F5F5;
+  --surface-subtle: #1C1C1E;
+  --surface-strong: #262628;
+  --glass: rgb(23 23 23 / 0.72);
+
+  --primary: #E3ECF9;
+  --primary-foreground: #020C22;
+  --secondary: #232325;
+  --secondary-foreground: #F5F5F5;
+  --accent: #B5DE40;
+  --accent-foreground: #020C22;
+
+  --muted: #232325;
+  --muted-foreground: #A1A1AA;
+
+  --destructive: #FF5A5F;
+  --destructive-foreground: #1A0002;
+  --success: #8BD45A;
+  --warning: #F2B544;
+
+  --border: #2A2A2D;
+  --input: #3A3A3E;
+  --ring: #B5DE40;
+
+  --halo: rgb(255 255 255 / 0.16);
+  --card-shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 22px 44px -24px rgb(0 0 0 / 0.75);
+  --grid-line: rgb(255 255 255 / 0.035);
+  --glow-a: rgb(181 222 64 / 0.10);
+  --glow-b: rgb(29 95 224 / 0.16);
 }
 
 @theme inline {
-  --font-sans: 'Inter', 'Noto Sans Arabic', 'Helvetica Neue', ui-sans-serif, system-ui, sans-serif;
-  --font-serif: 'Space Grotesk', 'Noto Sans Arabic', 'Inter', sans-serif;
-  --font-body: 'Inter', 'Noto Sans Arabic', 'Helvetica Neue', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
-  --font-display: 'Space Grotesk', 'Noto Sans Arabic', 'Inter', sans-serif;
+  --font-sans: 'Archivo', 'Expo Arabic', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Archivo', 'Expo Arabic', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Sagace', 'Expo Arabic', 'Archivo', sans-serif;
+  --font-serif: 'Sagace', 'Expo Arabic', 'Archivo', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Courier New', monospace;
 
-  /* Be-Next brand palette */
-  --color-background: #F7F8F4;
-  --color-foreground: #223159;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-strong: var(--surface-strong);
+  --color-glass: var(--glass);
 
-  --color-card: #FFFFFF;
-  --color-card-foreground: #223159;
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
 
-  --color-popover: #FFFFFF;
-  --color-popover-foreground: #223159;
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--primary);
 
-  --color-primary: #223159;
-  --color-primary-foreground: #FFFFFF;
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
 
-  --color-secondary: #EEF0E8;
-  --color-secondary-foreground: #223159;
+  --color-navy: var(--navy);
+  --color-lime: var(--lime);
 
-  --color-muted: #EEF0E8;
-  --color-muted-foreground: #6B7280;
-
-  --color-accent: #AFD135;
-  --color-accent-foreground: #223159;
-
-  --color-destructive: #DC2626;
-  --color-destructive-foreground: #FFFFFF;
-
-  --color-success: #2D6A4F;
-  --color-warning: #B8860B;
-  --color-info: #223159;
-
-  --color-border: #DDE2D5;
-  --color-input: #DDE2D5;
-  --color-ring: #223159;
-
-  --color-sidebar: #223159;
-  --color-sidebar-hover: #2C3E68;
-
-  --radius-xl: 16px;
-  --radius-lg: 12px;
-  --radius-md: 8px;
+  --radius-2xl: 24px;
+  --radius-xl: 18px;
+  --radius-lg: 14px;
+  --radius-md: 10px;
   --radius-sm: 6px;
 
-  --shadow-xs: 0 1px 2px 0 rgb(34 49 89 / 0.04);
-  --shadow-sm: 0 1px 3px 0 rgb(34 49 89 / 0.06), 0 1px 2px -1px rgb(34 49 89 / 0.06);
-  --shadow-md: 0 4px 12px -2px rgb(34 49 89 / 0.08), 0 2px 4px -2px rgb(34 49 89 / 0.05);
-  --shadow-lg: 0 12px 24px -4px rgb(34 49 89 / 0.10), 0 4px 8px -4px rgb(34 49 89 / 0.06);
+  --shadow-xs: 0 1px 2px 0 rgb(1 24 66 / 0.04);
+  --shadow-sm: 0 1px 3px 0 rgb(1 24 66 / 0.06), 0 1px 2px -1px rgb(1 24 66 / 0.06);
+  --shadow-md: 0 4px 12px -2px rgb(1 24 66 / 0.10), 0 2px 4px -2px rgb(1 24 66 / 0.06);
+  --shadow-lg: 0 24px 48px -20px rgb(1 24 66 / 0.28);
+  --shadow-card: var(--card-shadow);
 
-  --animate-accordion-down: accordion-down 0.2s ease-out;
-  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-accordion-down: accordion-down 0.22s cubic-bezier(.22, 1, .36, 1);
+  --animate-accordion-up: accordion-up 0.18s ease-out;
 }
 
 @keyframes accordion-down {
@@ -109,54 +231,164 @@
   * {
     @apply border-border;
   }
-  body {
+  html, body {
     @apply bg-background text-foreground;
-    font-family: 'Inter', 'Noto Sans Arabic', 'Helvetica Neue', system-ui, sans-serif;
+  }
+  body {
+    font-family: var(--font-body);
     font-weight: 400;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color .3s ease, color .3s ease;
+  }
+  ::selection {
+    background: rgb(175 209 55 / 0.45);
+    color: inherit;
   }
 }
 
+/* ───────────────────────── Utilities ───────────────────────── */
+
 .label-meta {
-  font-family: 'Inter', 'Noto Sans Arabic', 'Helvetica Neue', ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-body);
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   font-weight: 600;
 }
 
+/* Ambient backdrop: soft brand glows + faint grid, like the be-next.io hero */
+.app-backdrop {
+  background:
+    radial-gradient(60rem 30rem at 10% -10%, var(--glow-a), transparent 60%),
+    radial-gradient(50rem 30rem at 100% 0%, var(--glow-b), transparent 60%),
+    var(--background);
+}
+.app-backdrop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
+}
+
+/* Glass surface (header, tab bar) */
+.glass {
+  background: var(--glass);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+}
+
+/* Text roll on hover (be-next.io nav effect) */
+.text-roll {
+  display: inline-grid;
+  overflow: hidden;
+  vertical-align: top;
+}
+.text-roll > span,
+.text-roll::after {
+  grid-area: 1 / 1;
+  transition: transform .5s cubic-bezier(.22, 1, .36, 1);
+}
+.text-roll::after {
+  content: attr(data-roll);
+  transform: translateY(105%);
+}
+.group:hover .text-roll > span { transform: translateY(-105%); }
+.group:hover .text-roll::after { transform: translateY(0); }
+
+/* Section label chip (owl perch) */
+.section-chip {
+  transition: border-color .5s ease-out, box-shadow .5s ease-out;
+}
+.section-chip[data-owl-landed] {
+  border-color: rgb(175 209 55 / 0.7);
+  box-shadow: 0 0 0 4px rgb(175 209 55 / 0.18);
+}
+
+/* ───────────────────────── Animations ───────────────────────── */
+
 @keyframes redact-bar {
-  0%, 100% {
-    transform: scaleY(0.4);
-    opacity: 0.3;
-  }
-  50% {
-    transform: scaleY(1);
-    opacity: 1;
-  }
+  0%, 100% { transform: scaleY(0.4); opacity: 0.3; }
+  50% { transform: scaleY(1); opacity: 1; }
 }
 
 @keyframes toast-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(8px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
-.animate-toast-in {
-  animation: toast-in 0.2s ease-out;
+.animate-toast-in { animation: toast-in 0.24s cubic-bezier(.22, 1, .36, 1); }
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
 }
+.animate-rise { animation: rise-in .5s cubic-bezier(.22, 1, .36, 1) both; }
 
 @keyframes skeleton-shimmer {
   0% { background-position: -200px 0; }
   100% { background-position: calc(200px + 100%) 0; }
 }
 .skeleton-line {
-  background: linear-gradient(90deg, #EEF0E8 25%, #F7F8F4 50%, #EEF0E8 75%);
+  background: linear-gradient(90deg, var(--surface-strong) 25%, var(--surface-subtle) 50%, var(--surface-strong) 75%);
   background-size: 200px 100%;
   animation: skeleton-shimmer 1.5s infinite;
+}
+
+@keyframes pulse-dot {
+  0% { box-shadow: 0 0 0 0 currentColor; }
+  70% { box-shadow: 0 0 0 6px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+.status-pulse { animation: pulse-dot 1.8s ease-out infinite; }
+
+/* Owl mascot */
+@keyframes owl-flap-l {
+  0%, 100% { transform: translate(-16px, -6px) rotate(18deg); }
+  50% { transform: translate(-16px, -6px) rotate(-26deg); }
+}
+@keyframes owl-flap-r {
+  0%, 100% { transform: translate(16px, -6px) scale(-1, 1) rotate(18deg); }
+  50% { transform: translate(16px, -6px) scale(-1, 1) rotate(-26deg); }
+}
+@keyframes owl-hover {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes owl-blink {
+  0%, 92%, 100% { transform: translate(0, -27px) scaleY(1); }
+  95% { transform: translate(0, -27px) scaleY(0.08); }
+}
+@keyframes owl-hop {
+  0%, 100% { transform: translateY(0); }
+  35% { transform: translateY(-10px) rotate(-4deg); }
+  70% { transform: translateY(0) rotate(2deg); }
+}
+@keyframes owl-side-beat {
+  0%, 100% { transform: translate(0, -10px) rotate(4deg) scale(1, 1); }
+  50% { transform: translate(0, -10px) rotate(-13deg) scale(1, -0.56); }
+}
+@keyframes owl-side-beat-far {
+  0%, 100% { transform: translate(8px, -12px) rotate(4deg) scale(.86, .86); }
+  50% { transform: translate(8px, -12px) rotate(-13deg) scale(.86, -0.48); }
+}
+.owl-wing-l, .owl-wing-r, .owl-eyes, .owl-side-near, .owl-side-far { transform-box: view-box; transform-origin: 0 0; }
+.owl-flapping .owl-wing-l { animation: owl-flap-l .32s ease-in-out infinite; }
+.owl-flapping .owl-wing-r { animation: owl-flap-r .32s ease-in-out infinite; }
+.owl-hovering { animation: owl-hover 1.6s ease-in-out infinite; }
+.owl-blinking .owl-eyes { animation: owl-blink 4.2s ease-in-out infinite; }
+.owl-hop { animation: owl-hop .5s cubic-bezier(.22, 1, .36, 1); }
+.owl-side .owl-side-near { animation: owl-side-beat .28s ease-in-out infinite; }
+.owl-side .owl-side-far { animation: owl-side-beat-far .28s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }

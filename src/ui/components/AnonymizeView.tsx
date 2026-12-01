@@ -207,19 +207,19 @@ export function AnonymizeView({ sessionRef }: Props) {
         <input ref={fileInputRef} type="file" accept=".xlsx" onChange={handleFileInput} className="hidden" />
         <button
           onClick={() => fileInputRef.current?.click()}
-          className="group w-full max-w-md flex flex-col items-center gap-0 border-2 border-dashed border-border hover:border-primary/50 bg-background/40 hover:bg-primary/[0.03] transition-all cursor-pointer rounded-lg px-8 py-14"
+          className="group w-full max-w-lg flex flex-col items-center gap-0 border-2 border-dashed border-border hover:border-accent bg-surface-subtle/60 hover:bg-accent/5 transition-all duration-300 cursor-pointer rounded-[24px] px-8 py-14"
         >
           <div className="relative mb-5">
-            <div className="w-16 h-16 bg-primary/5 group-hover:bg-primary/10 border border-primary/15 flex items-center justify-center rounded-xl transition-colors">
-              <FileSpreadsheet className="w-8 h-8 text-primary" />
+            <div className="w-16 h-16 bg-card border border-border shadow-card flex items-center justify-center rounded-[18px] transition-transform duration-500 ease-[cubic-bezier(.22,1,.36,1)] group-hover:-translate-y-1 group-hover:-rotate-3">
+              <FileSpreadsheet className="w-8 h-8 text-foreground" />
             </div>
             <div className="absolute -bottom-1.5 -end-1.5 w-6 h-6 bg-accent flex items-center justify-center rounded-full shadow-sm">
-              <Upload className="w-3.5 h-3.5 text-primary" />
+              <Upload className="w-3.5 h-3.5 text-accent-foreground" />
             </div>
           </div>
-          <p className="font-display text-base font-bold text-foreground mb-1.5 uppercase tracking-tight">{t.spreadsheet.uploadHeading}</p>
-          <p className="text-sm text-muted-foreground mb-7">{t.spreadsheet.uploadSubtitle}</p>
-          <span className="flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground group-hover:bg-primary/90 transition-colors text-sm font-medium rounded-md shadow-sm">
+          <p className="font-display text-xl font-bold text-foreground mb-1.5 tracking-tight">{t.spreadsheet.uploadHeading}</p>
+          <p className="text-sm text-muted-foreground mb-7 text-center">{t.spreadsheet.uploadSubtitle}</p>
+          <span className="flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground transition-all duration-300 group-hover:-translate-y-px group-hover:shadow-md text-sm font-medium rounded-[12px] shadow-sm">
             <Upload className="w-4 h-4" />
             {t.spreadsheet.uploadButton}
           </span>
@@ -235,7 +235,7 @@ export function AnonymizeView({ sessionRef }: Props) {
       <input ref={fileInputRef} type="file" accept=".xlsx" onChange={handleFileInput} className="hidden" />
 
       {/* Toolbar */}
-      <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-background/60 shrink-0">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-border shrink-0">
         <div className="flex items-center gap-2">
           <Button size="sm" variant="accent" onClick={anonymize} disabled={selectedCount === 0 || anonymizeDone}>
             {t.spreadsheet.anonymizeSelected}
@@ -249,9 +249,9 @@ export function AnonymizeView({ sessionRef }: Props) {
         </div>
         <div className="flex items-center gap-2">
           {anonymizeDone && (
-            <p className="text-[10px] text-muted-foreground me-2">{t.spreadsheet.entriesRedacted(entries.length)}</p>
+            <p className="text-xs text-muted-foreground me-2">{t.spreadsheet.entriesRedacted(entries.length)}</p>
           )}
-          <Button size="sm" variant="ghost" onClick={clear} className="text-muted hover:text-destructive">
+          <Button size="sm" variant="ghost" onClick={clear} className="text-muted-foreground hover:text-destructive">
             <X className="w-3 h-3" /> {t.spreadsheet.clear}
           </Button>
         </div>
@@ -261,18 +261,18 @@ export function AnonymizeView({ sessionRef }: Props) {
       <div className="flex-1 overflow-auto p-4 min-h-0">
         {/* Column selection bar */}
         <div className="flex items-center justify-between mb-3">
-          <p className="text-xs font-medium text-foreground">
+          <p className="text-sm font-semibold text-foreground">
             {anonymizeDone ? t.spreadsheet.redactedValues : t.spreadsheet.selectColumns}
           </p>
           {!anonymizeDone && (
             <div className="flex items-center gap-2">
-              <button onClick={selectAllColumns} className="text-[10px] text-muted hover:text-foreground cursor-pointer underline">{t.spreadsheet.selectAll}</button>
-              <button onClick={deselectAllColumns} className="text-[10px] text-muted hover:text-foreground cursor-pointer underline">{t.spreadsheet.deselectAll}</button>
+              <button onClick={selectAllColumns} className="text-xs px-2.5 py-1 rounded-[8px] text-foreground/80 hover:text-foreground hover:bg-surface-strong cursor-pointer transition-colors">{t.spreadsheet.selectAll}</button>
+              <button onClick={deselectAllColumns} className="text-xs px-2.5 py-1 rounded-[8px] text-foreground/80 hover:text-foreground hover:bg-surface-strong cursor-pointer transition-colors">{t.spreadsheet.deselectAll}</button>
             </div>
           )}
         </div>
 
-        <div className="border border-border rounded-xl overflow-hidden shadow-xs">
+        <div className="border border-border rounded-[16px] overflow-hidden shadow-xs bg-card">
           <Table>
             <TableHeader>
               <TableRow>
@@ -315,9 +315,9 @@ export function AnonymizeView({ sessionRef }: Props) {
       </div>
 
       {/* Footer */}
-      <div className="border-t border-border px-4 py-2 bg-background shrink-0 flex items-center justify-between">
+      <div className="border-t border-border px-4 py-2.5 bg-surface-subtle shrink-0 flex items-center justify-between gap-3">
         <p className="label-meta text-muted-foreground">{t.spreadsheet.rowColCount(activeSheet.rows.length, columnCount)}</p>
-        <p className="label-meta text-muted-foreground">{xlsxFileName}</p>
+        <p className="label-meta text-muted-foreground truncate">{xlsxFileName}</p>
       </div>
 
       {/* Sheet tabs at bottom (Excel-like) */}

@@ -12,6 +12,8 @@ export const de: Translations = {
     offline: 'Offline',
     edition: '',
     tagline: 'Lokale PII-Schwärzung',
+    themeLight: 'Heller Modus',
+    themeDark: 'Dunkler Modus',
   },
   settings: {
     detectionSensitivity: 'Erkennungsempfindlichkeit',

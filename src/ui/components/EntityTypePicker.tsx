@@ -30,7 +30,7 @@ export function EntityTypePicker({ word, x, y, onSelect, onClose }: EntityTypePi
     <>
       <div className="fixed inset-0 z-[60]" onClick={onClose} />
       <Card
-        className="fixed z-[61] py-1 w-52 shadow-lg max-h-[70vh] overflow-auto"
+        className="fixed z-[61] p-1.5 w-56 shadow-lg max-h-[70vh] overflow-auto rounded-[16px] bg-popover animate-in fade-in-0 zoom-in-95"
         style={{ left, top }}
       >
         <div className="px-3 py-2.5 border-b border-border">
@@ -41,10 +41,10 @@ export function EntityTypePicker({ word, x, y, onSelect, onClose }: EntityTypePi
           <button
             key={type}
             onClick={() => onSelect(type)}
-            className="w-full text-left px-3 py-2 text-sm hover:bg-secondary transition-colors flex items-center gap-2.5 cursor-pointer"
+            className="w-full text-start px-3 py-2 text-sm hover:bg-surface-strong transition-colors flex items-center gap-2.5 cursor-pointer rounded-[10px]"
           >
             <div
-              className="w-2 h-2  shrink-0"
+              className="w-2.5 h-2.5 rounded-full shrink-0"
               style={{ backgroundColor: ENTITY_COLORS[type] }}
             />
             <span className="text-foreground/80">{t.entityLabels[type]}</span>

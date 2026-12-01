@@ -12,6 +12,8 @@ export const ar: Translations = {
     offline: 'غير متصل',
     edition: '',
     tagline: 'إخفاء البيانات محليًا',
+    themeLight: 'الوضع الفاتح',
+    themeDark: 'الوضع الداكن',
   },
   settings: {
     detectionSensitivity: 'حساسية الكشف',

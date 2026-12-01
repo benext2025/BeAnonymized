@@ -12,6 +12,8 @@ export const no: Translations = {
     offline: 'Frakoblet',
     edition: '',
     tagline: 'Lokal PII-maskering',
+    themeLight: 'Lys modus',
+    themeDark: 'Mørk modus',
   },
   settings: {
     detectionSensitivity: 'Deteksjonsfølsomhet',

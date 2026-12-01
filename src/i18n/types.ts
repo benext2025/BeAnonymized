@@ -12,6 +12,8 @@ export interface Translations {
     offline: string;
     edition: string;
     tagline: string;
+    themeLight: string;
+    themeDark: string;
   };
   settings: {
     detectionSensitivity: string;

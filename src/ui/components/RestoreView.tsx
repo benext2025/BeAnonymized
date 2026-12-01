@@ -123,7 +123,7 @@ export function RestoreView({ sessionRef }: Props) {
             {pasteResult && (
               <div className="mt-6">
                 <p className="text-sm font-medium text-foreground mb-2">{t.spreadsheet.restoreLabel}</p>
-                <div className="border border-border bg-background/50 p-4 text-sm leading-relaxed whitespace-pre-wrap break-words text-foreground max-h-[400px] overflow-auto rounded-xl">
+                <div className="border border-border bg-surface-subtle p-4 text-sm leading-relaxed whitespace-pre-wrap break-words text-foreground max-h-[400px] overflow-auto rounded-[16px]">
                   {pasteResult}
                 </div>
               </div>
@@ -134,10 +134,10 @@ export function RestoreView({ sessionRef }: Props) {
             <p className="text-sm font-medium text-foreground mb-3">{t.spreadsheet.uploadDescription}</p>
             <input ref={restoreFileInputRef} type="file" accept=".xlsx" onChange={handleRestoreFile} className="hidden" />
             {redactedFile && restoredBlob ? (
-              <div className="flex items-center justify-between gap-3 px-4 py-3 border border-border bg-white rounded-xl shadow-xs">
+              <div className="flex items-center justify-between gap-3 px-4 py-3 border border-border bg-card rounded-[16px] shadow-xs animate-rise">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-8 h-8 bg-primary/5 border border-primary/15 flex items-center justify-center shrink-0 rounded-lg">
-                    <FileSpreadsheet className="w-4 h-4 text-primary" />
+                  <div className="w-8 h-8 bg-accent/15 border border-accent/40 flex items-center justify-center shrink-0 rounded-[10px]">
+                    <FileSpreadsheet className="w-4 h-4 text-foreground" />
                   </div>
                   <span className="text-xs text-foreground truncate font-medium">{redactedFile.name}</span>
                   <button
@@ -156,10 +156,10 @@ export function RestoreView({ sessionRef }: Props) {
               <button
                 onClick={() => restoreFileInputRef.current?.click()}
                 disabled={restoring}
-                className="group w-full flex flex-col items-center gap-3 px-6 py-10 border-2 border-dashed border-border hover:border-primary/50 bg-background/40 hover:bg-primary/[0.03] text-sm text-muted hover:text-foreground transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed rounded-xl"
+                className="group w-full flex flex-col items-center gap-3 px-6 py-10 border-2 border-dashed border-border hover:border-accent bg-surface-subtle/60 hover:bg-accent/5 text-sm text-muted-foreground hover:text-foreground transition-all duration-300 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed rounded-[20px]"
               >
-                <div className="w-12 h-12 bg-primary/5 group-hover:bg-primary/10 border border-primary/15 flex items-center justify-center rounded-xl transition-colors">
-                  <Upload className="w-5 h-5 text-primary" />
+                <div className="w-12 h-12 bg-card border border-border shadow-card flex items-center justify-center rounded-[14px] transition-transform duration-500 group-hover:-translate-y-1">
+                  <Upload className="w-5 h-5 text-foreground" />
                 </div>
                 {restoring ? t.spreadsheet.restoring : t.spreadsheet.uploadRedacted}
               </button>

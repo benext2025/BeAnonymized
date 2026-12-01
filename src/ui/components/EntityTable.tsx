@@ -65,7 +65,7 @@ export function EntityTable({ entities, entries, excludedIndices, onToggle, onRe
               if (e.key === 'Enter') commitEdit();
               if (e.key === 'Escape') setEditingOriginal(null);
             }}
-            className="bg-secondary border border-primary px-1.5 py-0.5 text-xs font-mono text-foreground focus:outline-none focus:ring-1 focus:ring-primary rounded-sm"
+            className="bg-card border border-accent px-1.5 py-0.5 text-xs font-mono text-foreground focus:outline-none focus:ring-2 focus:ring-accent/30 rounded-[6px]"
             style={{ width: `${Math.max(editValue.length + 1, 5)}ch` }}
           />
           <span className="text-muted-foreground/50">&gt;&gt;</span>
@@ -100,14 +100,14 @@ export function EntityTable({ entities, entries, excludedIndices, onToggle, onRe
           </h3>
         </AccordionTrigger>
         <AccordionContent>
-      <Card className="overflow-hidden border-t-0 mt-0 rounded-b-xl rounded-t-none shadow-none">
-        <div className="px-4 py-2.5 bg-secondary/20 border-b border-border">
+      <Card className="overflow-hidden border-t-0 mt-0 rounded-b-[18px] rounded-t-none shadow-none">
+        <div className="px-4 py-2.5 bg-surface-subtle border-b border-border">
           <p className="text-[11px] text-muted-foreground leading-relaxed">{t.entityTable.subtitle}</p>
         </div>
         {/* Desktop table */}
         <table className="w-full text-sm hidden md:table">
           <thead>
-            <tr className="border-b border-border bg-secondary/30">
+            <tr className="border-b border-border bg-surface-subtle">
               <th className="text-start p-3 label-meta text-muted-foreground">{t.entityTable.type}</th>
               <th className="text-start p-3 label-meta text-muted-foreground">{t.entityTable.label}</th>
               <th className="text-start p-3 label-meta text-muted-foreground">{t.entityTable.originalValue}</th>
@@ -121,7 +121,7 @@ export function EntityTable({ entities, entries, excludedIndices, onToggle, onRe
               return (
                 <tr
                   key={`${entity.start}-${entity.value}`}
-                  className={`border-b border-border last:border-0 hover:bg-secondary/20 transition-colors ${
+                  className={`border-b border-border last:border-0 hover:bg-surface-subtle transition-colors ${
                     excluded ? 'opacity-40' : ''
                   }`}
                 >

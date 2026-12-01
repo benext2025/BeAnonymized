@@ -36,8 +36,8 @@ export function DeAnonymize({ onDeanonymize, hasMapping }: DeAnonymizeProps) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
       <Card className="flex flex-col overflow-hidden p-0">
-        <div className="flex items-center gap-2 h-11 px-4 border-b border-border bg-background/60">
-          <ClipboardPaste className="w-4 h-4 text-primary shrink-0" />
+        <div className="flex items-center gap-2 h-14 px-4 border-b border-border">
+          <ClipboardPaste className="w-4 h-4 text-muted-foreground shrink-0" />
           <label className="text-xs font-semibold text-foreground">{t.deAnonymize.pasteLabel}</label>
         </div>
         <div className="min-h-[200px]">
@@ -49,13 +49,13 @@ export function DeAnonymize({ onDeanonymize, hasMapping }: DeAnonymizeProps) {
             style={{ fieldSizing: 'content' } as React.CSSProperties}
           />
         </div>
-        <div className="mt-auto border-t border-border px-4 py-2.5 bg-background/60">
+        <div className="mt-auto border-t border-border px-4 py-2.5 bg-surface-subtle">
           <Button
             onClick={handleDeanonymize}
             disabled={!aiResponse.trim()}
             variant="accent"
             size="sm"
-            className="gap-2 uppercase tracking-wider"
+            className="gap-2"
           >
             <RotateCcw className="w-3 h-3" />
             {t.deAnonymize.restoreButton}
@@ -63,8 +63,8 @@ export function DeAnonymize({ onDeanonymize, hasMapping }: DeAnonymizeProps) {
         </div>
       </Card>
       <Card className="flex flex-col overflow-hidden p-0">
-        <div className="flex items-center gap-2 h-11 px-4 border-b border-border bg-background/60">
-          <FileCheck2 className="w-4 h-4 text-primary shrink-0" />
+        <div className="flex items-center gap-2 h-14 px-4 border-b border-border">
+          <FileCheck2 className="w-4 h-4 text-success shrink-0" />
           <label className="text-xs font-semibold text-foreground flex-1">{t.deAnonymize.restoredLabel}</label>
           {result && (
             <Button variant="ghost" size="sm" onClick={handleCopy} className="gap-1.5 h-7">

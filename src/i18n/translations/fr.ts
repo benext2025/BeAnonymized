@@ -12,6 +12,8 @@ export const fr: Translations = {
     offline: 'Hors ligne',
     edition: '',
     tagline: 'Anonymisation 100% locale',
+    themeLight: 'Mode clair',
+    themeDark: 'Mode sombre',
   },
   settings: {
     detectionSensitivity: 'Sensibilité de détection',
