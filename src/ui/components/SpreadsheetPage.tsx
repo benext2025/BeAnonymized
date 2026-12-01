@@ -1,4 +1,4 @@
-import { useRef, useState, type ReactNode } from 'react';
+import { useRef, useState } from 'react';
 import { AnonymizationSession } from '../../core/session.ts';
 import { AnonymizeView } from './AnonymizeView.tsx';
 import { RestoreView } from './RestoreView.tsx';
@@ -7,7 +7,7 @@ import { PageHeader } from './PageHeader.tsx';
 import { Card } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
-export function SpreadsheetPage({ settings }: { settings?: ReactNode }) {
+export function SpreadsheetPage() {
   const { t } = useTranslation();
   const sessionRef = useRef(new AnonymizationSession());
   const [mode, setMode] = useState<'anonymize' | 'restore'>('anonymize');
@@ -18,15 +18,12 @@ export function SpreadsheetPage({ settings }: { settings?: ReactNode }) {
         title={t.nav.spreadsheets}
         description={t.spreadsheet.uploadSubtitle}
         actions={
-          <>
-          {settings}
           <Tabs value={mode} onValueChange={(value) => setMode(value as 'anonymize' | 'restore')}>
             <TabsList variant="pill">
               <TabsTrigger value="anonymize" variant="pill">{t.spreadsheet.anonymizeTab}</TabsTrigger>
               <TabsTrigger value="restore" variant="pill">{t.spreadsheet.restoreTab}</TabsTrigger>
             </TabsList>
           </Tabs>
-          </>
         }
       />
 

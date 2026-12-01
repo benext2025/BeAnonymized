@@ -7,7 +7,6 @@ import { useToast } from './ui/components/Toast.tsx';
 import { AppHeader } from './ui/components/AppHeader.tsx';
 import type { AppTab } from './ui/components/NavTabs.tsx';
 import { MobileTabBar } from './ui/components/MobileTabBar.tsx';
-import { ModelSettings } from './ui/components/ModelSettings.tsx';
 
 export default function App() {
   const { t } = useTranslation();
@@ -101,23 +100,7 @@ export default function App() {
 
       <main className="relative flex-1 flex flex-col min-w-0">
         <div className={`${pageClass} ${activeTab === 'spreadsheets' ? '' : 'hidden'}`}>
-          <SpreadsheetPage
-            settings={
-              <ModelSettings
-                modelLoading={modelLoading}
-                activeProvider={activeProvider}
-                threshold={threshold}
-                regexRules={regexRules}
-                regexRegion={regexRegion}
-                replacementMode={replacementMode}
-                onSwitchProvider={handleSwitchProvider}
-                onThresholdChange={handleThresholdChange}
-                onRegexChange={handleRegexChange}
-                onRegexRegionChange={handleRegexRegionChange}
-                onReplacementModeChange={handleReplacementModeChange}
-              />
-            }
-          />
+          <SpreadsheetPage />
         </div>
         <div className={`${pageClass} ${activeTab === 'documents' ? '' : 'hidden'}`}>
           <DocumentPage
